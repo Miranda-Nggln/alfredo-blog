@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alfredo Nainggolan — Blog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #eef6ff;
+      --surface: #ffffff;
+      --text: #0f1f3d;
+      --muted: #5a7299;
+      --accent: #2a74d4;
+      --accent-light: #deeeff;
+      --border: #c8dff7;
+      --header-bg: linear-gradient(160deg, #0d1f40 0%, #1a3a6e 55%, #2562b8 100%);
+    }
+
+    body {
+      background: linear-gradient(180deg, #eef6ff 0%, #ddeeff 100%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    /* NAV */
+    nav {
+      background: #0d1f40;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #1e3a6e;
+    }
+
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #7da8d8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+    }
+
+    /* HERO */
+    header {
+      background: linear-gradient(160deg, #0d1f40 0%, #1a3a6e 55%, #2562b8 100%);
+      color: white;
+      padding: 72px 24px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 120%, rgba(85,170,247,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #55aaf7;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    header p {
+      color: #8ab8e8;
+      font-size: 16px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    /* PROFILE CHIP */
+    .profile-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 999px;
+      padding: 8px 16px 8px 8px;
+      margin-bottom: 32px;
+    }
+
+    .profile-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: linear-gradient(135deg, #55aaf7, #2a74d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .profile-chip span {
+      font-size: 13px;
+      font-weight: 500;
+      color: #c5ddfa;
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    /* BLOG CARDS */
+    .post-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .blog-post {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+
+    .blog-post:hover {
+      box-shadow: 0 8px 32px rgba(42,116,212,0.13);
+      transform: translateY(-2px);
+    }
+
+    .post-image {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .post-image-placeholder {
+      width: 100%;
+      height: 240px;
+      background: linear-gradient(135deg, #bddffe 0%, #e8f4ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .post-image-placeholder svg {
+      opacity: 0.35;
+    }
+
+    .post-body {
+      padding: 28px 32px 32px;
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .post-date {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .tag.music {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .tag.family {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .tag.personal {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .blog-post h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .blog-post h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      color: var(--muted);
+      margin: 24px 0 10px;
+    }
+
+    .blog-post p {
+      font-size: 15.5px;
+      color: #2a3f5f;
+      line-height: 1.9;
+      margin-bottom: 14px;
+    }
+
+    .blog-post p:last-child {
+      margin-bottom: 0;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: 24px 0;
+    }
+
+    /* ABOUT SIDEBAR CARD */
+    .about-card {
+      background: linear-gradient(135deg, #1a3a6e 0%, #2562b8 100%);
+      color: white;
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 8px 32px rgba(42,116,212,0.18);
+    }
+
+    .about-avatar-lg {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: linear-gradient(135deg, #55aaf7, #2a74d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .about-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .about-info p {
+      font-size: 14px;
+      color: #8ab8e8;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      background: linear-gradient(160deg, #0d1f40 0%, #1a3a6e 100%);
+      color: #7da8d8;
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 14px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    footer strong {
+      color: white;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* MOBILE */
+    @media (max-width: 600px) {
+      .nav-links { gap: 16px; }
+      .post-body { padding: 20px 20px 24px; }
+      .about-card { flex-direction: column; text-align: center; }
+      header { padding: 56px 20px 48px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Alfredo</a>
+      <ul class="nav-links">
+        <li><a href="#posts" class="active">Blog</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO HEADER -->
+  <header>
+    <div class="profile-chip">
+      <div class="profile-avatar">A</div>
+      <span>Alfredo Nainggolan</span>
+    </div>
+    <div class="hero-label">Personal Blog</div>
+    <p>Welcome! I want to share the life stories and experiences that have shaped who I am today.</p>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="container">
+
+    <!-- ABOUT MINI CARD -->
+    <div id="about" class="about-card">
+      <img src="images/pedo.jpeg" alt="Alfredo" class="about-avatar-lg">
+      <div class="about-info">
+        <h3>Hello, I'm Alfredo!</h3>
+        <p>
+          I am the youngest of three siblings. 
+          I have an older brother and sister. 
+          I love music and I am a drummer. 
+          This blog is a place where I honestly share my life story and experiences.
+        </p>
+      </div>
+    </div>
+
+
+    <div class="post-grid">
+
+      <!-- POST 1 -->
+      <article class="blog-post">
+        <img src="images/alfredo.jpeg" alt="Foto Alfredo" class="post-image">
+      
+        <div class="post-body">
+          <h2>About Me</h2>
+          <p>
+            My name is Alfredo Nainggolan. I live in a small alley called Gang Tower. 
+            I am the youngest of three siblings.
+          </p>
+      
+          <p>
+            I really love music, especially playing the drums. 
+            Music is not only my hobby, but it is also a way for me to express myself.
+          </p>
+      
+          <p>
+            Playing drums has taught me patience, discipline, and confidence. 
+            It has become an important part of my life and my personal growth.
+          </p>
+      
+          <p>
+            Through this blog, I want to share my personal story and the experiences 
+            that have shaped me into who I am today.
+          </p>
+      
+          <hr>
+      
+          <h3>Terjemahan</h3>
+          <p>
+            Nama saya Alfredo Nainggolan. Saya tinggal di sebuah gang kecil yang bernama Gang Tower. 
+            Saya adalah anak terakhir dari tiga bersaudara.
+          </p>
+      
+          <p>
+            Saya sangat mencintai musik, terutama bermain drum. 
+            Musik bukan hanya hobi bagi saya, tetapi juga menjadi cara saya mengekspresikan diri.
+          </p>
+      
+          <p>
+            Bermain drum telah mengajarkan saya kesabaran, disiplin, dan rasa percaya diri. 
+            Hal itu menjadi bagian penting dalam hidup dan perkembangan diri saya.
+          </p>
+      
+          <p>
+            Melalui blog ini, saya ingin berbagi cerita pribadi dan pengalaman 
+            yang membentuk saya menjadi seperti sekarang.
+          </p>
+        </div>
+      </article>      
+      
+      <!-- POST 2 -->
+      <article class="blog-post">
+        <div class="post-body">
+          <h2>My Story About My Father</h2>
+          <p>
+            I started learning to play the drums when I was in the fifth grade of elementary school. 
+            I learned by myself without my parents knowing it. Music became a part of my life and helped me grow as a person.
+          </p>
+
+          <p>
+            When I entered junior high school, I started serving in church by playing drums during evening services. 
+            My parents were surprised to see me playing on the altar, but after that, I did not receive any praise from my father.
+          </p>
+
+          <p>
+            My father is a strict and quiet person. Since I was little, we rarely talked like other fathers and sons. 
+            Sometimes I felt jealous when I saw other children being supported by their parents.
+          </p>
+
+          <p>
+            However, when I entered senior high school, I began to understand that the role of a father is very important. 
+            Because of his strict way of raising me, I stayed away from smoking, drinking, and other bad influences.
+          </p>
+
+          <p>
+            Although he rarely shows affection, I know he cares for me in his own way. 
+            He has taught me discipline, responsibility, and strength to face the real world.
+          </p>
+
+          <p>
+            Every father has a different way of showing love. 
+            That is why we should always appreciate our parents while they are still with us.
+          </p>
+
+          <hr>
+
+          <h3>Terjemahan</h3>
+          <p>
+            Saya mulai belajar bermain drum ketika saya kelas lima sekolah dasar. 
+            Saya belajar sendiri tanpa sepengetahuan orang tua saya. Musik menjadi bagian penting dalam hidup saya dan membantu saya berkembang.
+          </p>
+
+          <p>
+            Saat saya masuk SMP, saya mulai melayani di gereja dengan bermain drum pada ibadah malam. 
+            Orang tua saya terkejut melihat saya bermain di altar, tetapi setelah itu saya tidak mendapat pujian dari ayah saya.
+          </p>
+
+          <p>
+            Ayah saya adalah orang yang tegas dan pendiam. Sejak kecil kami jarang berbicara seperti ayah dan anak pada umumnya. 
+            Kadang saya merasa iri melihat anak-anak lain didukung oleh orang tua mereka.
+          </p>
+
+          <p>
+            Namun, saat saya masuk SMA, saya mulai memahami bahwa peran seorang ayah sangatlah penting. 
+            Karena didikannya yang keras, saya terhindar dari merokok, minum-minuman keras, dan pengaruh buruk lainnya.
+          </p>
+
+          <p>
+            Walaupun beliau jarang menunjukkan kasih sayang secara langsung, saya tahu beliau peduli dengan caranya sendiri. 
+            Beliau mengajarkan saya disiplin, tanggung jawab, dan kekuatan untuk menghadapi dunia nyata.
+          </p>
+
+          <p>
+            Setiap ayah memiliki cara yang berbeda dalam menunjukkan kasih sayang. 
+            Karena itu, kita harus selalu menghargai orang tua kita selama mereka masih bersama kita.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Written by <strong>Alfredo Nainggolan</strong> · 2026</p>
+    <p style="margin-top: 6px; font-size: 13px;">Thanks for visiting my blog</p>
+  </footer>
+
+</body>
+</html>
